@@ -1,0 +1,196 @@
+{
+  "jobId": "default",
+  "status": "ready",
+  "applicationProfile": {
+    "applicationType": "SPRING_BOOT_REST_API",
+    "frameworkSignals": {
+      "springBoot": true,
+      "restController": true,
+      "mvcController": false,
+      "uiFramework": null,
+      "legacyEnterprise": false,
+      "openApiSpec": null,
+      "springBootPackage": "com.example.demoproject1loginpage"
+    },
+    "recommendedFunctionalTools": [
+      "PLAYWRIGHT"
+    ],
+    "endpoints": [
+      {
+        "method": "POST",
+        "path": "/api/register",
+        "source_file": "UserController.java",
+        "controller": "UserController"
+      },
+      {
+        "method": "POST",
+        "path": "/api/login",
+        "source_file": "UserController.java",
+        "controller": "UserController"
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/delete",
+        "source_file": "UserController.java",
+        "controller": "UserController"
+      }
+    ],
+    "uiRoutes": [],
+    "runtime": {
+      "requiresServerStartup": true,
+      "defaultPort": 8080,
+      "allocatedPort": 63941,
+      "baseUrl": "http://localhost:63941"
+    }
+  },
+  "testPlan": {
+    "strategy": "source_analyzed_functional_tests",
+    "planning": {
+      "mode": "deterministic_profile_plus_llm",
+      "llmEnhanced": true,
+      "schemaVersion": "functional-test-plan.v3",
+      "endpointsDetected": 3,
+      "uiRoutesDetected": 0,
+      "pagesAnalyzed": 1,
+      "message": "Generated from deep source analysis: 3 API endpoint(s), 0 UI route(s), 1 page(s) analyzed for forms/fields/headings. Tests use actual form field names, page titles, and business flows.",
+      "llmProvider": "groq",
+      "llmAddedTests": 1,
+      "llmMessage": "LLM supplied valid structured functional tests that were merged into stable templates."
+    },
+    "tests": [
+      {
+        "name": "Verify UserController at /api/register handles POST submission",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/api/register",
+        "source_file": "UserController.java",
+        "controller": "UserController",
+        "route_type": "endpoint",
+        "method": "POST",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/api/register"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          }
+        ]
+      },
+      {
+        "name": "Verify UserController at /api/login handles POST submission",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/api/login",
+        "source_file": "UserController.java",
+        "controller": "UserController",
+        "route_type": "endpoint",
+        "method": "POST",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/api/login"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          }
+        ]
+      },
+      {
+        "name": "Verify UserController at /api/delete responds with content",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/api/delete",
+        "source_file": "UserController.java",
+        "controller": "UserController",
+        "route_type": "endpoint",
+        "method": "DELETE",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/api/delete"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          }
+        ]
+      },
+      {
+        "name": "Submit CI Request form with valid appName=TestApp, requestedBy=admin and verify success message",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/ci-request.jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/ci-request.jsp"
+          },
+          {
+            "type": "fill",
+            "locator": "[name=appName]",
+            "value": "TestApp"
+          },
+          {
+            "type": "fill",
+            "locator": "[name=requestedBy]",
+            "value": "admin"
+          },
+          {
+            "type": "click",
+            "locator": "button[type=submit]"
+          },
+          {
+            "type": "assert_visible",
+            "text": "CI Request submitted successfully"
+          }
+        ]
+      }
+    ]
+  },
+  "generatedFiles": [
+    "playwright/functional.spec.ts",
+    "playwright/package.json",
+    "playwright/playwright.config.ts"
+  ],
+  "runtime": {
+    "status": "ready",
+    "executionMode": "external_validation",
+    "containerRequired": false,
+    "containerAvailable": true,
+    "containerBinary": "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE",
+    "appStartCommand": "java -jar target/*.jar --server.port=63941",
+    "runnerCommands": [
+      {
+        "tool": "PLAYWRIGHT",
+        "command": "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE run --rm -v C:\\migrations\\workspace_restores\\15df72b2-7e4f-41fa-b309-b2d314c26b74\\tests-20260617-073728-3f80a589\\.functional_tests:/work -w /work/playwright mcr.microsoft.com/playwright npx playwright test --reporter=html,junit"
+      }
+    ],
+    "baseUrl": "http://localhost:63941",
+    "containerBaseUrl": "http://host.docker.internal:63941",
+    "message": "External validation mode \u2014 the application will be built, started on a dynamic port, and real test runners will execute against the live app."
+  },
+  "execution": {
+    "status": "failed",
+    "message": "External validation failed: No runnable Spring Boot jar was found or built; functional runtime tests were skipped. Build log tail:\nERROR: JAVA_HOME is set to an invalid directory: C:\\Program Files\\Java\\jdk-25.0.2\r\n\r\nPlease set the JAVA_HOME variable in your environment to match the\r\nlocation of your Java installation.",
+    "startup": {
+      "required": true,
+      "started": false,
+      "message": "No runnable Spring Boot jar was found or built; functional runtime tests were skipped. Build log tail:\nERROR: JAVA_HOME is set to an invalid directory: C:\\Program Files\\Java\\jdk-25.0.2\r\n\r\nPlease set the JAVA_HOME variable in your environment to match the\r\nlocation of your Java installation."
+    },
+    "runners": [],
+    "tests_run": 4,
+    "tests_passed": 0,
+    "tests_failed": 4
+  },
+  "executionDetails": {
+    "status": "failed",
+    "tests_run": 4,
+    "tests_passed": 0,
+    "tests_failed": 4,
+    "message": "External validation failed: No runnable Spring Boot jar was found or built; functional runtime tests were skipped. Build log tail:\nERROR: JAVA_HOME is set to an invalid directory: C:\\Program Files\\Java\\jdk-25.0.2\r\n\r\nPlease set the JAVA_HOME variable in your environment to match the\r\nlocation of your Java installation.",
+    "runners": []
+  }
+}
